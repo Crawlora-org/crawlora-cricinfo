@@ -1,0 +1,1104 @@
+{
+  "platform": "cricinfo",
+  "operationCount": 25,
+  "operationIds": [
+    "cricinfo-ball-by-ball",
+    "cricinfo-calendar",
+    "cricinfo-commentary",
+    "cricinfo-grounds",
+    "cricinfo-live-matches",
+    "cricinfo-match",
+    "cricinfo-match-impact-player",
+    "cricinfo-match-statistics",
+    "cricinfo-news",
+    "cricinfo-photos",
+    "cricinfo-rankings",
+    "cricinfo-records",
+    "cricinfo-records-index",
+    "cricinfo-rss",
+    "cricinfo-scores",
+    "cricinfo-series",
+    "cricinfo-squads",
+    "cricinfo-stats",
+    "cricinfo-story",
+    "cricinfo-team",
+    "cricinfo-team-schedule",
+    "cricinfo-teams",
+    "cricinfo-venue",
+    "cricinfo-venue-matches",
+    "cricinfo-videos"
+  ],
+  "methods": {
+    "ball_by_ball": "cricinfo-ball-by-ball",
+    "calendar": "cricinfo-calendar",
+    "commentary": "cricinfo-commentary",
+    "grounds": "cricinfo-grounds",
+    "live_matches": "cricinfo-live-matches",
+    "match": "cricinfo-match",
+    "match_impact_player": "cricinfo-match-impact-player",
+    "match_statistics": "cricinfo-match-statistics",
+    "news": "cricinfo-news",
+    "photos": "cricinfo-photos",
+    "rankings": "cricinfo-rankings",
+    "records": "cricinfo-records",
+    "records_index": "cricinfo-records-index",
+    "rss": "cricinfo-rss",
+    "scores": "cricinfo-scores",
+    "series": "cricinfo-series",
+    "squads": "cricinfo-squads",
+    "stats": "cricinfo-stats",
+    "story": "cricinfo-story",
+    "team": "cricinfo-team",
+    "team_schedule": "cricinfo-team-schedule",
+    "teams": "cricinfo-teams",
+    "venue": "cricinfo-venue",
+    "venue_matches": "cricinfo-venue-matches",
+    "videos": "cricinfo-videos"
+  },
+  "operations": {
+    "cricinfo-ball-by-ball": {
+      "id": "cricinfo-ball-by-ball",
+      "method": "GET",
+      "path": "/cricinfo/ball-by-ball",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo match URL (full-scorecard, live-cricket-score or any match tab)",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/series/india-in-new-zealand-2026-27-1539421/new-zealand-vs-india-5th-odi-1539441/full-scorecard"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-calendar": {
+      "id": "cricinfo-calendar",
+      "method": "GET",
+      "path": "/cricinfo/calendar",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-commentary": {
+      "id": "cricinfo-commentary",
+      "method": "GET",
+      "path": "/cricinfo/commentary",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo full-scorecard or live-score URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/series/ahmad-shah-abdali-4-day-tournament-2026-1551329/maiwand-champions-vs-mah-e-par-stars-1st-match-1551332/live-cricket-score"
+        },
+        {
+          "description": "Maximum commentary entries returned, from 1 to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 50
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-grounds": {
+      "id": "cricinfo-grounds",
+      "method": "GET",
+      "path": "/cricinfo/grounds",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Maximum featured grounds returned, from 1 to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-live-matches": {
+      "id": "cricinfo-live-matches",
+      "method": "GET",
+      "path": "/cricinfo/live",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-match": {
+      "id": "cricinfo-match",
+      "method": "GET",
+      "path": "/cricinfo/match",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo full-scorecard or live-cricket-score URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/series/caribbean-premier-league-2026-1534175/trinbago-knight-riders-vs-barbados-tridents-19th-match-1534197/full-scorecard"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-match-impact-player": {
+      "id": "cricinfo-match-impact-player",
+      "method": "GET",
+      "path": "/cricinfo/match-impact-player",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo match URL (full-scorecard, live-cricket-score or any match tab)",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/series/england-in-australia-2026-27-1528677/australia-vs-england-2nd-odi-1528704/full-scorecard"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-match-statistics": {
+      "id": "cricinfo-match-statistics",
+      "method": "GET",
+      "path": "/cricinfo/match-statistics",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo match URL (full-scorecard, live-cricket-score or any match tab)",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/series/india-in-new-zealand-2026-27-1539421/new-zealand-vs-india-5th-odi-1539441/full-scorecard"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-news": {
+      "id": "cricinfo-news",
+      "method": "GET",
+      "path": "/cricinfo/news",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Maximum stories returned, from 1 to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-photos": {
+      "id": "cricinfo-photos",
+      "method": "GET",
+      "path": "/cricinfo/photos",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Maximum photos returned, from 1 to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-rankings": {
+      "id": "cricinfo-rankings",
+      "method": "GET",
+      "path": "/cricinfo/rankings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo rankings URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/rankings/content/page/211271.html"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-records": {
+      "id": "cricinfo-records",
+      "method": "GET",
+      "path": "/cricinfo/records",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "record",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "class",
+          "in": "query",
+          "type": "integer",
+          "required": true,
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "20",
+            "21",
+            "22",
+            "23"
+          ]
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "current",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Relative Statsguru record path",
+          "in": "query",
+          "name": "record",
+          "required": true,
+          "type": "string",
+          "x-example": "batting/most_runs_career.html"
+        },
+        {
+          "description": "Record match-class. Allowed values: 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 20, 21, 22, 23",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            20,
+            21,
+            22,
+            23
+          ],
+          "in": "query",
+          "name": "class",
+          "required": true,
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Numeric record subject identifier, such as a team id or a year",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "6"
+        },
+        {
+          "description": "Record subject type, such as team or year",
+          "in": "query",
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "x-example": "team"
+        },
+        {
+          "description": "Record currentness selector",
+          "in": "query",
+          "name": "current",
+          "type": "string",
+          "x-example": "2"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-records-index": {
+      "id": "cricinfo-records-index",
+      "method": "GET",
+      "path": "/cricinfo/records/index",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-rss": {
+      "id": "cricinfo-rss",
+      "method": "GET",
+      "path": "/cricinfo/rss",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Official Cricinfo RSS feed URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/rss/content/feeds/news/0.xml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-scores": {
+      "id": "cricinfo-scores",
+      "method": "GET",
+      "path": "/cricinfo/scores",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-series": {
+      "id": "cricinfo-series",
+      "method": "GET",
+      "path": "/cricinfo/series",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "series_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Slug-and-ID portion of a canonical series URL",
+          "in": "query",
+          "name": "series_id",
+          "required": true,
+          "type": "string",
+          "x-example": "indian-premier-league-2024-1410320"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-squads": {
+      "id": "cricinfo-squads",
+      "method": "GET",
+      "path": "/cricinfo/squads",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo team profile URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/team/india-6"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-stats": {
+      "id": "cricinfo-stats",
+      "method": "GET",
+      "path": "/cricinfo/stats",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "class",
+          "in": "query",
+          "type": "integer",
+          "required": true,
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "20",
+            "21",
+            "22",
+            "23"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "batting",
+            "bowling",
+            "fielding",
+            "allround",
+            "fow",
+            "team",
+            "official",
+            "aggregate"
+          ]
+        },
+        {
+          "name": "player",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "team",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "opposition",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "host",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ground",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "span_min",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "span_max",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "view",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "innings",
+            "match",
+            "series",
+            "ground",
+            "host",
+            "opposition",
+            "year",
+            "season"
+          ]
+        },
+        {
+          "name": "orderby",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "orderby_desc",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Statsguru match-class. Allowed values: 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 20, 21, 22, 23",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            20,
+            21,
+            22,
+            23
+          ],
+          "in": "query",
+          "name": "class",
+          "required": true,
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Statsguru statistic family",
+          "enum": [
+            "batting",
+            "bowling",
+            "fielding",
+            "allround",
+            "fow",
+            "team",
+            "official",
+            "aggregate"
+          ],
+          "in": "query",
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "x-example": "batting"
+        },
+        {
+          "description": "Numeric Cricinfo player identifier",
+          "in": "query",
+          "name": "player",
+          "type": "string",
+          "x-example": "45789"
+        },
+        {
+          "description": "Numeric Cricinfo team identifier",
+          "in": "query",
+          "name": "team",
+          "type": "string",
+          "x-example": "6"
+        },
+        {
+          "description": "Numeric opposition team identifier",
+          "in": "query",
+          "name": "opposition",
+          "type": "string",
+          "x-example": "2"
+        },
+        {
+          "description": "Numeric host-country identifier",
+          "in": "query",
+          "name": "host",
+          "type": "string",
+          "x-example": "6"
+        },
+        {
+          "description": "Numeric ground identifier",
+          "in": "query",
+          "name": "ground",
+          "type": "string",
+          "x-example": "713"
+        },
+        {
+          "description": "Season formatted as YYYY or YYYY/YY",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "2025"
+        },
+        {
+          "description": "Statsguru starting date",
+          "in": "query",
+          "name": "span_min",
+          "type": "string",
+          "x-example": "01 Jan 2020"
+        },
+        {
+          "description": "Statsguru ending date",
+          "in": "query",
+          "name": "span_max",
+          "type": "string",
+          "x-example": "31 Dec 2025"
+        },
+        {
+          "description": "Statsguru table view",
+          "enum": [
+            "innings",
+            "match",
+            "series",
+            "ground",
+            "host",
+            "opposition",
+            "year",
+            "season"
+          ],
+          "in": "query",
+          "name": "view",
+          "type": "string",
+          "x-example": "innings"
+        },
+        {
+          "description": "Statsguru sort column",
+          "in": "query",
+          "name": "orderby",
+          "type": "string",
+          "x-example": "runs"
+        },
+        {
+          "description": "Sort descending when true",
+          "in": "query",
+          "name": "orderby_desc",
+          "type": "boolean",
+          "x-example": true
+        },
+        {
+          "description": "Maximum rows returned, from 1 to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 50
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-story": {
+      "id": "cricinfo-story",
+      "method": "GET",
+      "path": "/cricinfo/story",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo story, report, preview, or live-blog URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/story/lutho-sipamla-ruled-out-of-namibia-tri-series-with-hamstring-injury-1552225"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-team": {
+      "id": "cricinfo-team",
+      "method": "GET",
+      "path": "/cricinfo/team",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo team profile URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/team/india-6"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-team-schedule": {
+      "id": "cricinfo-team-schedule",
+      "method": "GET",
+      "path": "/cricinfo/team/schedule",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo team URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/team/india-6"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-teams": {
+      "id": "cricinfo-teams",
+      "method": "GET",
+      "path": "/cricinfo/teams",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-venue": {
+      "id": "cricinfo-venue",
+      "method": "GET",
+      "path": "/cricinfo/venue",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo cricket-ground URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/cricket-grounds/wankhede-stadium-mumbai-58324"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-venue-matches": {
+      "id": "cricinfo-venue-matches",
+      "method": "GET",
+      "path": "/cricinfo/venue/matches",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Cricinfo cricket-ground URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cricinfo.com/cricket-grounds/wankhede-stadium-mumbai-58324"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cricinfo-videos": {
+      "id": "cricinfo-videos",
+      "method": "GET",
+      "path": "/cricinfo/videos",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Maximum videos returned, from 1 to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

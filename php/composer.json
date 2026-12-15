@@ -1,0 +1,49 @@
+{
+  "name": "crawlora/cricinfo",
+  "description": "PHP client for Crawlora's hosted ESPNcricinfo API. Access cricket scores, match commentary, calendars, teams, and records.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "cricinfo",
+    "espncricinfo",
+    "cricinfo-api",
+    "espncricinfo-api",
+    "cricinfo-scraper",
+    "espncricinfo-scraper",
+    "cricinfo-data",
+    "espncricinfo-data",
+    "cricinfo-cricket-scores",
+    "cricinfo-match-commentary",
+    "cricinfo-calendars",
+    "cricinfo-teams",
+    "cricinfo-records"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Cricinfo\\": "src/Crawlora/Cricinfo/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Cricinfo\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=cricinfo-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-cricinfo",
+    "docs": "https://github.com/Crawlora-org/crawlora-cricinfo/blob/main/php/README.md"
+  }
+}
