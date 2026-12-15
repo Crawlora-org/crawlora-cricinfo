@@ -1,0 +1,4230 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.BallByBallInning": {
+      "properties": {
+        "in_window": {
+          "type": "boolean"
+        },
+        "is_current": {
+          "type": "boolean"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "overs": {
+          "type": "number"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "team": {
+          "type": "string"
+        },
+        "wickets": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.BallByBallResponse": {
+      "properties": {
+        "balls": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.BallEvent"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "innings": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.BallByBallInning"
+          },
+          "type": "array"
+        },
+        "match": {
+          "$ref": "#/definitions/cricinfo.MatchSummary"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "window": {
+          "$ref": "#/definitions/cricinfo.BallWindow"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.BallDismissal": {
+      "properties": {
+        "commentary": {
+          "type": "string"
+        },
+        "long": {
+          "type": "string"
+        },
+        "player": {
+          "$ref": "#/definitions/cricinfo.PlayerRef"
+        },
+        "short": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.BallEvent": {
+      "properties": {
+        "ball": {
+          "type": "integer"
+        },
+        "batter": {
+          "$ref": "#/definitions/cricinfo.PlayerRef"
+        },
+        "batter_runs": {
+          "type": "integer"
+        },
+        "bowler": {
+          "$ref": "#/definitions/cricinfo.PlayerRef"
+        },
+        "byes": {
+          "type": "integer"
+        },
+        "dismissal": {
+          "$ref": "#/definitions/cricinfo.BallDismissal"
+        },
+        "end_of_over": {
+          "$ref": "#/definitions/cricinfo.OverEnd"
+        },
+        "id": {
+          "type": "string"
+        },
+        "inning": {
+          "type": "integer"
+        },
+        "is_four": {
+          "type": "boolean"
+        },
+        "is_six": {
+          "type": "boolean"
+        },
+        "is_wicket": {
+          "type": "boolean"
+        },
+        "leg_byes": {
+          "type": "integer"
+        },
+        "no_balls": {
+          "type": "integer"
+        },
+        "non_striker": {
+          "$ref": "#/definitions/cricinfo.PlayerRef"
+        },
+        "over": {
+          "type": "integer"
+        },
+        "overs_actual": {
+          "type": "number"
+        },
+        "penalties": {
+          "type": "integer"
+        },
+        "pitch_length": {
+          "type": "string"
+        },
+        "pitch_line": {
+          "type": "string"
+        },
+        "post_text": {
+          "type": "string"
+        },
+        "pre_text": {
+          "type": "string"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "shot_control": {
+          "type": "integer"
+        },
+        "shot_type": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "total_inning_runs": {
+          "type": "integer"
+        },
+        "total_inning_wickets": {
+          "type": "integer"
+        },
+        "wagon_x": {
+          "type": "integer"
+        },
+        "wagon_y": {
+          "type": "integer"
+        },
+        "wagon_zone": {
+          "type": "integer"
+        },
+        "wides": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.BallWindow": {
+      "properties": {
+        "ball_count": {
+          "type": "integer"
+        },
+        "covers_full_innings": {
+          "type": "boolean"
+        },
+        "first_over": {
+          "type": "integer"
+        },
+        "has_older_balls": {
+          "type": "boolean"
+        },
+        "inning": {
+          "type": "integer"
+        },
+        "last_over": {
+          "type": "integer"
+        },
+        "next_older_over": {
+          "type": "integer"
+        },
+        "other_innings_included": {
+          "type": "boolean"
+        },
+        "over_count": {
+          "type": "integer"
+        },
+        "paging_supported": {
+          "type": "boolean"
+        },
+        "team": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.BowlingInning": {
+      "properties": {
+        "maidens": {
+          "type": "integer"
+        },
+        "overs": {
+          "type": "number"
+        },
+        "player": {
+          "type": "string"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "wickets": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.CalendarEvent": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "series": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.CalendarResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.CalendarEvent"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.CommentaryEntry": {
+      "properties": {
+        "ball": {
+          "type": "integer"
+        },
+        "batsman_runs": {
+          "type": "integer"
+        },
+        "dismissal": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "inning": {
+          "type": "integer"
+        },
+        "is_boundary": {
+          "type": "boolean"
+        },
+        "is_wicket": {
+          "type": "boolean"
+        },
+        "over": {
+          "type": "number"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "total_inning_runs": {
+          "type": "integer"
+        },
+        "total_inning_wickets": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.CommentaryResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.CommentaryEntry"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "match": {
+          "$ref": "#/definitions/cricinfo.MatchSummary"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.DRSReview": {
+      "properties": {
+        "batter": {
+          "type": "string"
+        },
+        "bowler": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "is_umpires_call": {
+          "type": "boolean"
+        },
+        "original_decision": {
+          "type": "string"
+        },
+        "overs": {
+          "type": "number"
+        },
+        "result": {
+          "type": "string"
+        },
+        "reviewing_team": {
+          "type": "string"
+        },
+        "reviews_remaining": {
+          "type": "integer"
+        },
+        "side": {
+          "type": "string"
+        },
+        "umpire": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.FallOfWicket": {
+      "properties": {
+        "batter": {
+          "$ref": "#/definitions/cricinfo.PlayerRef"
+        },
+        "overs": {
+          "type": "number"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "wicket": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.GroundCountry": {
+      "properties": {
+        "abbreviation": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "short_name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.GroundsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "countries": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.GroundCountry"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "grounds": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.Venue"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.ImpactPlayerStat": {
+      "properties": {
+        "balls_faced": {
+          "type": "integer"
+        },
+        "batted": {
+          "type": "string"
+        },
+        "batting_impact": {
+          "type": "number"
+        },
+        "bowled": {
+          "type": "string"
+        },
+        "bowling_impact": {
+          "type": "number"
+        },
+        "conceded": {
+          "type": "integer"
+        },
+        "fielded": {
+          "type": "string"
+        },
+        "player": {
+          "$ref": "#/definitions/cricinfo.PlayerRef"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "smart_runs": {
+          "type": "number"
+        },
+        "smart_wickets": {
+          "type": "number"
+        },
+        "team": {
+          "$ref": "#/definitions/cricinfo.TeamRef"
+        },
+        "total_impact": {
+          "type": "number"
+        },
+        "wickets": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.Inning": {
+      "properties": {
+        "batters": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.PlayerInning"
+          },
+          "type": "array"
+        },
+        "bowlers": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.BowlingInning"
+          },
+          "type": "array"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "overs": {
+          "type": "number"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "team": {
+          "type": "string"
+        },
+        "wickets": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.LiveMatchesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "matches": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.MatchSummary"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.MatchImpactPlayerResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "match": {
+          "$ref": "#/definitions/cricinfo.MatchSummary"
+        },
+        "most_valued_player": {
+          "$ref": "#/definitions/cricinfo.ImpactPlayerStat"
+        },
+        "players": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.ImpactPlayerStat"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.MatchResponse": {
+      "properties": {
+        "end_date": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "innings": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.Inning"
+          },
+          "type": "array"
+        },
+        "series": {
+          "$ref": "#/definitions/cricinfo.Series"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "status_text": {
+          "type": "string"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.TeamScore"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.MatchStatisticsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "head_to_head": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.MatchSummary"
+          },
+          "type": "array"
+        },
+        "innings": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.StatisticsInning"
+          },
+          "type": "array"
+        },
+        "match": {
+          "$ref": "#/definitions/cricinfo.MatchSummary"
+        },
+        "players_of_match": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.PlayerRef"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "top_batters": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.StatisticsBatter"
+          },
+          "type": "array"
+        },
+        "top_bowlers": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.StatisticsBowler"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.MatchSummary": {
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "series": {
+          "$ref": "#/definitions/cricinfo.Series"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "status_text": {
+          "type": "string"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.TeamScore"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.NewsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "stories": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.NewsStory"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.NewsStory": {
+      "properties": {
+        "byline": {
+          "type": "string"
+        },
+        "genre": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "live": {
+          "type": "boolean"
+        },
+        "live_blog": {
+          "type": "boolean"
+        },
+        "match_id": {
+          "type": "string"
+        },
+        "modified_at": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "series_id": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.OverEnd": {
+      "properties": {
+        "is_maiden": {
+          "type": "boolean"
+        },
+        "over": {
+          "type": "integer"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "target": {
+          "type": "integer"
+        },
+        "total_runs": {
+          "type": "integer"
+        },
+        "total_wickets": {
+          "type": "integer"
+        },
+        "wickets": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.OverPhase": {
+      "properties": {
+        "end_over": {
+          "type": "integer"
+        },
+        "is_complete": {
+          "type": "boolean"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "start_over": {
+          "type": "integer"
+        },
+        "total_runs": {
+          "type": "integer"
+        },
+        "total_wickets": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        },
+        "wickets": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.OverSummary": {
+      "properties": {
+        "bowlers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_complete": {
+          "type": "boolean"
+        },
+        "over": {
+          "type": "integer"
+        },
+        "remaining_balls": {
+          "type": "integer"
+        },
+        "required_run_rate": {
+          "type": "number"
+        },
+        "required_runs": {
+          "type": "integer"
+        },
+        "run_rate": {
+          "type": "number"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "total_runs": {
+          "type": "integer"
+        },
+        "total_wickets": {
+          "type": "integer"
+        },
+        "wickets": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.Partnership": {
+      "properties": {
+        "balls": {
+          "type": "integer"
+        },
+        "batter1": {
+          "$ref": "#/definitions/cricinfo.PlayerRef"
+        },
+        "batter1_balls": {
+          "type": "integer"
+        },
+        "batter1_runs": {
+          "type": "integer"
+        },
+        "batter2": {
+          "$ref": "#/definitions/cricinfo.PlayerRef"
+        },
+        "batter2_balls": {
+          "type": "integer"
+        },
+        "batter2_runs": {
+          "type": "integer"
+        },
+        "is_live": {
+          "type": "boolean"
+        },
+        "runs": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.Photo": {
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "credit": {
+          "type": "string"
+        },
+        "date_taken": {
+          "type": "string"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "long_caption": {
+          "type": "string"
+        },
+        "peer_urls": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "url": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.PhotosResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "photos": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.Photo"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.PitchMapCell": {
+      "properties": {
+        "balls": {
+          "type": "integer"
+        },
+        "batter_hand": {
+          "type": "string"
+        },
+        "length": {
+          "type": "integer"
+        },
+        "line": {
+          "type": "integer"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "wickets": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.PlayerInning": {
+      "properties": {
+        "balls": {
+          "type": "integer"
+        },
+        "fours": {
+          "type": "integer"
+        },
+        "out": {
+          "type": "boolean"
+        },
+        "player": {
+          "type": "string"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "sixes": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.PlayerRef": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.RSSItem": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.RSSResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.RSSItem"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.RankingEntry": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "matches": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "player_id": {
+          "type": "string"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "team_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.RankingsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "rankings": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.RankingEntry"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.RecordCategory": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "long_name": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.RecordClass": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "long_name": {
+          "type": "string"
+        },
+        "multiple_class": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.RecordEntity": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "short_name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.RecordEntityGroup": {
+      "properties": {
+        "entities": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.RecordEntity"
+          },
+          "type": "array"
+        },
+        "type_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.RecordsIndexResponse": {
+      "properties": {
+        "ask_suggestions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.RecordCategory"
+          },
+          "type": "array"
+        },
+        "classes": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.RecordClass"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.RecordEntityGroup"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.RecordsResponse": {
+      "properties": {
+        "class": {
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "headers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "record": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.StatsRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.ScoresResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "matches": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.MatchSummary"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.Series": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.SeriesResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "matches": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.MatchSummary"
+          },
+          "type": "array"
+        },
+        "series": {
+          "$ref": "#/definitions/cricinfo.Series"
+        },
+        "standings": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.StandingsEntry"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.Squad": {
+      "properties": {
+        "announced_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "modified_at": {
+          "type": "string"
+        },
+        "players": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.SquadPlayer"
+          },
+          "type": "array"
+        },
+        "series_id": {
+          "type": "string"
+        },
+        "series_slug": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "team_id": {
+          "type": "string"
+        },
+        "team_name": {
+          "type": "string"
+        },
+        "team_slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.SquadPlayer": {
+      "properties": {
+        "headshot_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_overseas": {
+          "type": "boolean"
+        },
+        "is_withdrawn": {
+          "type": "boolean"
+        },
+        "long_name": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "playing_roles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "role": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.SquadsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "squads": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.Squad"
+          },
+          "type": "array"
+        },
+        "team": {
+          "$ref": "#/definitions/cricinfo.TeamInfo"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.StandingsEntry": {
+      "properties": {
+        "losses": {
+          "type": "integer"
+        },
+        "net_run_rate": {
+          "type": "number"
+        },
+        "no_result": {
+          "type": "integer"
+        },
+        "played": {
+          "type": "integer"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "position": {
+          "type": "integer"
+        },
+        "team_id": {
+          "type": "string"
+        },
+        "team_name": {
+          "type": "string"
+        },
+        "team_slug": {
+          "type": "string"
+        },
+        "wins": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.StatisticsBatter": {
+      "properties": {
+        "balls": {
+          "type": "integer"
+        },
+        "best_shot": {
+          "type": "string"
+        },
+        "best_shot_fours": {
+          "type": "integer"
+        },
+        "best_shot_runs": {
+          "type": "integer"
+        },
+        "best_shot_sixes": {
+          "type": "integer"
+        },
+        "control_percent": {
+          "type": "integer"
+        },
+        "fours": {
+          "type": "integer"
+        },
+        "inning": {
+          "type": "integer"
+        },
+        "player": {
+          "$ref": "#/definitions/cricinfo.PlayerRef"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "sixes": {
+          "type": "integer"
+        },
+        "strike_rate": {
+          "type": "number"
+        },
+        "team": {
+          "type": "string"
+        },
+        "wagon_zone_runs": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.StatisticsBowler": {
+      "properties": {
+        "balls": {
+          "type": "integer"
+        },
+        "conceded": {
+          "type": "integer"
+        },
+        "dots": {
+          "type": "integer"
+        },
+        "economy": {
+          "type": "number"
+        },
+        "maidens": {
+          "type": "integer"
+        },
+        "overs": {
+          "type": "number"
+        },
+        "pitch_map": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.PitchMapCell"
+          },
+          "type": "array"
+        },
+        "player": {
+          "$ref": "#/definitions/cricinfo.PlayerRef"
+        },
+        "team": {
+          "type": "string"
+        },
+        "wickets": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.StatisticsInning": {
+      "properties": {
+        "balls": {
+          "type": "integer"
+        },
+        "byes": {
+          "type": "integer"
+        },
+        "catches": {
+          "type": "integer"
+        },
+        "catches_dropped": {
+          "type": "integer"
+        },
+        "drs_reviews": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.DRSReview"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "type": "integer"
+        },
+        "fall_of_wickets": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.FallOfWicket"
+          },
+          "type": "array"
+        },
+        "fours": {
+          "type": "integer"
+        },
+        "leg_byes": {
+          "type": "integer"
+        },
+        "no_balls": {
+          "type": "integer"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "over_by_over": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.OverSummary"
+          },
+          "type": "array"
+        },
+        "overs": {
+          "type": "number"
+        },
+        "partnerships": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.Partnership"
+          },
+          "type": "array"
+        },
+        "penalties": {
+          "type": "integer"
+        },
+        "phases": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.OverPhase"
+          },
+          "type": "array"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "runs_saved": {
+          "type": "integer"
+        },
+        "sixes": {
+          "type": "integer"
+        },
+        "target": {
+          "type": "integer"
+        },
+        "team": {
+          "$ref": "#/definitions/cricinfo.TeamRef"
+        },
+        "wickets": {
+          "type": "integer"
+        },
+        "wides": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.StatsResponse": {
+      "properties": {
+        "class": {
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "headers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.StatsRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.StatsRow": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "cricinfo.StoryBlock": {
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "html": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "video_id": {
+          "type": "string"
+        },
+        "video_title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.StoryBlog": {
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.StoryBlock"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.StoryLink": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.StoryResponse": {
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.StoryBlock"
+          },
+          "type": "array"
+        },
+        "blog_entries": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.StoryBlog"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "related": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.StoryLink"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "story": {
+          "$ref": "#/definitions/cricinfo.NewsStory"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.TeamGroup": {
+      "properties": {
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.TeamProfileBrief"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.TeamInfo": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.TeamProfile": {
+      "properties": {
+        "abbreviation": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_country": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "primary_color": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "total_images": {
+          "type": "integer"
+        },
+        "total_players": {
+          "type": "integer"
+        },
+        "total_squads": {
+          "type": "integer"
+        },
+        "total_stories": {
+          "type": "integer"
+        },
+        "total_videos": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.TeamProfileBrief": {
+      "properties": {
+        "abbreviation": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_country": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "primary_color": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.TeamProfileResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "recent_fixtures": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.MatchSummary"
+          },
+          "type": "array"
+        },
+        "recent_results": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.MatchSummary"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "team": {
+          "$ref": "#/definitions/cricinfo.TeamProfile"
+        },
+        "top_batsmen": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.TeamStatLeader"
+          },
+          "type": "array"
+        },
+        "top_bowlers": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.TeamStatLeader"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.TeamRef": {
+      "properties": {
+        "abbreviation": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.TeamScheduleResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "matches": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.MatchSummary"
+          },
+          "type": "array"
+        },
+        "team": {
+          "$ref": "#/definitions/cricinfo.TeamInfo"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.TeamScore": {
+      "properties": {
+        "home": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "live": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "score": {
+          "type": "string"
+        },
+        "score_info": {
+          "type": "string"
+        },
+        "short_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.TeamStatLeader": {
+      "properties": {
+        "average": {
+          "type": "number"
+        },
+        "balls": {
+          "type": "integer"
+        },
+        "conceded": {
+          "type": "integer"
+        },
+        "economy": {
+          "type": "number"
+        },
+        "innings": {
+          "type": "integer"
+        },
+        "match_class": {
+          "type": "string"
+        },
+        "matches": {
+          "type": "integer"
+        },
+        "player_id": {
+          "type": "string"
+        },
+        "player_name": {
+          "type": "string"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "strike_rate": {
+          "type": "number"
+        },
+        "wickets": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.TeamsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.TeamGroup"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.Venue": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "capacity": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "end_names": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "established": {
+          "type": "string"
+        },
+        "floodlights": {
+          "type": "string"
+        },
+        "has_stats": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "long_name": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pitch": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "small_name": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "total_images": {
+          "type": "integer"
+        },
+        "total_stories": {
+          "type": "integer"
+        },
+        "total_videos": {
+          "type": "integer"
+        },
+        "town": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.VenueMatchesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "matches": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.MatchSummary"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "venue": {
+          "$ref": "#/definitions/cricinfo.Venue"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.VenueResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "home_teams": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.VenueTeam"
+          },
+          "type": "array"
+        },
+        "profile": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "venue": {
+          "$ref": "#/definitions/cricinfo.Venue"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.VenueTeam": {
+      "properties": {
+        "abbreviation": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.Video": {
+      "properties": {
+        "duration_seconds": {
+          "type": "integer"
+        },
+        "genre": {
+          "type": "string"
+        },
+        "genre_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "modified_at": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.VideoGenre": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.VideosResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "genres": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.VideoGenre"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "videos": {
+          "items": {
+            "$ref": "#/definitions/cricinfo.Video"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.ballByBallResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.BallByBallResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.calendarResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.CalendarResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.commentaryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.CommentaryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.groundsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.GroundsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.liveMatchesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.LiveMatchesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.matchImpactPlayerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.MatchImpactPlayerResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.matchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.MatchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.matchStatisticsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.MatchStatisticsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.newsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.NewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.photosResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.PhotosResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.rankingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.RankingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.recordsIndexResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.RecordsIndexResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.recordsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.RecordsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.rssResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.RSSResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.scoresResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.ScoresResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.seriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.SeriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.squadsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.SquadsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.statsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.StatsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.storyResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.StoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.teamProfileResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.TeamProfileResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.teamScheduleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.TeamScheduleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.teamsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.TeamsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.venueMatchesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.VenueMatchesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.venueResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.VenueResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cricinfo.videosResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/cricinfo.VideosResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/cricinfo/ball-by-ball": {
+      "get": {
+        "description": "Returns the structured deliveries that Cricinfo's public ball-by-ball commentary page includes in its first load: the most recent overs (usually two to four, about 12 to 20 balls) of the current innings, or of the final innings once the match is over. It is not the full match, and repeating the call returns the same latest window. `window` states exactly what was returned: the `inning`, `first_over` and `last_over` (1-based over numbers), `over_count` and `ball_count`; `has_older_balls` is true when the innings has earlier balls that this endpoint cannot return, `next_older_over` names the newest over left out, `covers_full_innings` is true only when the window starts at over 1 with nothing older, and `paging_supported` is always false. `innings` lists every innings with `in_window` marking the one covered. Each ball carries batter, non-striker and bowler identities, runs and extras, boundary and wicket flags with dismissal text, pitch line and length, shot type and control, wagon-wheel coordinates, cleaned commentary text and an end-of-over summary on an over's last ball. Before a match starts the window is empty. Use `/cricinfo/commentary` for the live-score page's mixed ball and editorial commentary feed, and `/cricinfo/match-statistics` for over-by-over totals of every innings.",
+        "operationId": "cricinfo-ball-by-ball",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo match URL (full-scorecard, live-cricket-score or any match tab)",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/series/india-in-new-zealand-2026-27-1539421/new-zealand-vs-india-5th-odi-1539441/full-scorecard"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.ballByBallResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a bounded Cricinfo ball-by-ball window",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/calendar": {
+      "get": {
+        "description": "Returns the dated international cricket calendar that Cricinfo currently publishes, with no parameters. Each event has its ISO date, the match name such as a fixture and venue, and any series labels for that day. The response also gives the event count.",
+        "operationId": "cricinfo-calendar",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.calendarResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Cricinfo international calendar",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/commentary": {
+      "get": {
+        "description": "Returns the latest ball-by-ball and editorial commentary embedded in a public Cricinfo match page. `url` may be a canonical full-scorecard or live-score URL.",
+        "operationId": "cricinfo-commentary",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo full-scorecard or live-score URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/series/ahmad-shah-abdali-4-day-tournament-2026-1551329/maiwand-champions-vs-mah-e-par-stars-1st-match-1551332/live-cricket-score"
+          },
+          {
+            "description": "Maximum commentary entries returned, from 1 to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 50
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.commentaryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Cricinfo match commentary",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/grounds": {
+      "get": {
+        "description": "Returns the featured public ground directory snapshot and the country index used to discover Cricinfo venue pages. Use the existing venue endpoint for detailed ground profiles.",
+        "operationId": "cricinfo-grounds",
+        "parameters": [
+          {
+            "description": "Maximum featured grounds returned, from 1 to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.groundsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Cricinfo grounds",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/live": {
+      "get": {
+        "description": "Returns Cricinfo's current live-score list with no parameters, covering live, upcoming and recently completed matches. Each match has its title, format, state, status text, start date, series, both teams with scores, and a scorecard `url` you can pass to the match endpoint.",
+        "operationId": "cricinfo-live-matches",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.liveMatchesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Cricinfo live matches",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/match": {
+      "get": {
+        "description": "Returns a public Cricinfo match scorecard with match state, team scores, and available innings totals and batter/bowler lines. Upcoming matches return an empty innings list. `url` must be a canonical `https://www.cricinfo.com/series/.../(full-scorecard|live-cricket-score)` URL; live-score URLs are normalized to the paired scorecard.",
+        "operationId": "cricinfo-match",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo full-scorecard or live-cricket-score URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/series/caribbean-premier-league-2026-1534175/trinbago-knight-riders-vs-barbados-tridents-19th-match-1534197/full-scorecard"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.matchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Cricinfo match scorecard",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/match-impact-player": {
+      "get": {
+        "description": "Returns Cricinfo's Impact Player table for one match: every player's total, batting and bowling impact scores with the raw runs, balls faced, wickets and runs conceded and Cricinfo's context-adjusted smart runs and smart wickets, plus the most valued player. `batted`, `bowled` and `fielded` are `yes` or `dnb` (did not bat or bowl). Cricinfo publishes this table only for some matches (on 2026-11-16 one of six sampled matches had it); for any other match the endpoint returns 404. `url` may be any canonical Cricinfo match URL (scorecard, live score or a match tab).",
+        "operationId": "cricinfo-match-impact-player",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo match URL (full-scorecard, live-cricket-score or any match tab)",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/series/england-in-australia-2026-27-1528677/australia-vs-england-2nd-odi-1528704/full-scorecard"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.matchImpactPlayerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Cricinfo match impact-player ratings",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/match-statistics": {
+      "get": {
+        "description": "Returns the public Stats tab of one Cricinfo match: the featured batting performances (runs, balls, strike rate, shot control, best scoring shot and runs per wagon-wheel zone) and bowling performances (dots, economy and pitch-map cells), and for every innings the totals and extras, partnerships, fall of wickets, phase splits, over-by-over runs with running totals and run rates, and DRS reviews. Phase `type` is `powerplay`, `middle_overs` or `final_overs`. Before a match starts the innings and performance lists are empty and `head_to_head` lists the teams' previous meetings. Over-by-over rows, phases and DRS reviews are empty when Cricinfo has not published them for an innings, for example during a live multi-day match. `url` may be any canonical Cricinfo match URL (scorecard, live score or a match tab).",
+        "operationId": "cricinfo-match-statistics",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo match URL (full-scorecard, live-cricket-score or any match tab)",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/series/india-in-new-zealand-2026-27-1539421/new-zealand-vs-india-5th-odi-1539441/full-scorecard"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.matchStatisticsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Cricinfo match statistics",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/news": {
+      "get": {
+        "description": "Returns a bounded snapshot of Cricinfo's latest public stories, including titles, summaries, authors, genres, publication times, images, and associated match or series identifiers.",
+        "operationId": "cricinfo-news",
+        "parameters": [
+          {
+            "description": "Maximum stories returned, from 1 to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.newsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get latest Cricinfo news",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/photos": {
+      "get": {
+        "description": "Returns bounded metadata for the latest public Cricinfo photos, including captions, credits, dimensions, dates, and image variants. Media files are not downloaded by the endpoint.",
+        "operationId": "cricinfo-photos",
+        "parameters": [
+          {
+            "description": "Maximum photos returned, from 1 to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.photosResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get latest Cricinfo photos",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/rankings": {
+      "get": {
+        "description": "Returns ICC rankings (team or player) from a Cricinfo rankings page, given as the required `url`, which must be a canonical `https://www.cricinfo.com/rankings/...` address. Each entry has its rank, name, country, rating, points, matches and format, plus a team or player id.",
+        "operationId": "cricinfo-rankings",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo rankings URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/rankings/content/page/211271.html"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.rankingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get ICC rankings from Cricinfo",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/records": {
+      "get": {
+        "description": "Returns a bounded table from a Cricinfo records page. `record` is a relative Statsguru record path such as `batting/most_runs_career.html`. `class` must be one of `1`, `2`, `3`, `4`, `5`, `6`, `8`, `9`, `10`, `11`, `12`, `20`, `21`, `22`, or `23`. Record tables are scoped to one subject, so `id` and `type` are required, for example `id=6` with `type=team` for India or `id=2023` with `type=year`; list team ids with the records index endpoint.",
+        "operationId": "cricinfo-records",
+        "parameters": [
+          {
+            "description": "Relative Statsguru record path",
+            "in": "query",
+            "name": "record",
+            "required": true,
+            "type": "string",
+            "x-example": "batting/most_runs_career.html"
+          },
+          {
+            "description": "Record match-class. Allowed values: 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 20, 21, 22, 23",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              11,
+              12,
+              20,
+              21,
+              22,
+              23
+            ],
+            "in": "query",
+            "name": "class",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Numeric record subject identifier, such as a team id or a year",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "6"
+          },
+          {
+            "description": "Record subject type, such as team or year",
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "type": "string",
+            "x-example": "team"
+          },
+          {
+            "description": "Record currentness selector",
+            "in": "query",
+            "name": "current",
+            "type": "string",
+            "x-example": "2"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.recordsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Cricinfo record table",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/records/index": {
+      "get": {
+        "description": "Returns the public Cricinfo records catalog, including match classes, record categories, selectable teams or entities, and example suggestions. Use the existing records endpoint to retrieve a specific table.",
+        "operationId": "cricinfo-records-index",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.recordsIndexResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Cricinfo records catalog",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/rss": {
+      "get": {
+        "description": "Returns a Cricinfo RSS feed. `url` must be one of Cricinfo's official news, live-score, country-story, or player-story RSS URLs.",
+        "operationId": "cricinfo-rss",
+        "parameters": [
+          {
+            "description": "Official Cricinfo RSS feed URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/rss/content/feeds/news/0.xml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.rssResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a Cricinfo RSS feed",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/scores": {
+      "get": {
+        "description": "Returns the current match cards in Cricinfo's public homepage snapshot, including match state, scores, and canonical scorecard URLs. This is a point-in-time feed, not a fixture archive or streaming subscription.",
+        "operationId": "cricinfo-scores",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.scoresResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get current Cricinfo match scores",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/series": {
+      "get": {
+        "description": "Returns a series's match schedule and standings from its dedicated page. `series_id` must be the slug-and-ID portion of a canonical Cricinfo series URL, such as `indian-premier-league-2024-1410320`.",
+        "operationId": "cricinfo-series",
+        "parameters": [
+          {
+            "description": "Slug-and-ID portion of a canonical series URL",
+            "in": "query",
+            "name": "series_id",
+            "required": true,
+            "type": "string",
+            "x-example": "indian-premier-league-2024-1410320"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.seriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Cricinfo series schedule and standings",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/squads": {
+      "get": {
+        "description": "Returns recent public squad announcements and player rosters from a Cricinfo team profile, including player roles and withdrawal or overseas markers when published.",
+        "operationId": "cricinfo-squads",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo team profile URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/team/india-6"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.squadsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Cricinfo team squad",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/stats": {
+      "get": {
+        "description": "Returns a bounded Statsguru table. `class` must be one of `1`, `2`, `3`, `4`, `5`, `6`, `8`, `9`, `10`, `11`, `12`, `20`, `21`, `22`, or `23`; `type` must be one of `batting`, `bowling`, `fielding`, `allround`, `fow`, `team`, `official`, or `aggregate`; `view` may be `innings`, `match`, `series`, `ground`, `host`, `opposition`, `year`, or `season`.",
+        "operationId": "cricinfo-stats",
+        "parameters": [
+          {
+            "description": "Statsguru match-class. Allowed values: 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 20, 21, 22, 23",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              11,
+              12,
+              20,
+              21,
+              22,
+              23
+            ],
+            "in": "query",
+            "name": "class",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Statsguru statistic family",
+            "enum": [
+              "batting",
+              "bowling",
+              "fielding",
+              "allround",
+              "fow",
+              "team",
+              "official",
+              "aggregate"
+            ],
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "type": "string",
+            "x-example": "batting"
+          },
+          {
+            "description": "Numeric Cricinfo player identifier",
+            "in": "query",
+            "name": "player",
+            "type": "string",
+            "x-example": "45789"
+          },
+          {
+            "description": "Numeric Cricinfo team identifier",
+            "in": "query",
+            "name": "team",
+            "type": "string",
+            "x-example": "6"
+          },
+          {
+            "description": "Numeric opposition team identifier",
+            "in": "query",
+            "name": "opposition",
+            "type": "string",
+            "x-example": "2"
+          },
+          {
+            "description": "Numeric host-country identifier",
+            "in": "query",
+            "name": "host",
+            "type": "string",
+            "x-example": "6"
+          },
+          {
+            "description": "Numeric ground identifier",
+            "in": "query",
+            "name": "ground",
+            "type": "string",
+            "x-example": "713"
+          },
+          {
+            "description": "Season formatted as YYYY or YYYY/YY",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "2025"
+          },
+          {
+            "description": "Statsguru starting date",
+            "in": "query",
+            "name": "span_min",
+            "type": "string",
+            "x-example": "01 Jan 2020"
+          },
+          {
+            "description": "Statsguru ending date",
+            "in": "query",
+            "name": "span_max",
+            "type": "string",
+            "x-example": "31 Dec 2025"
+          },
+          {
+            "description": "Statsguru table view",
+            "enum": [
+              "innings",
+              "match",
+              "series",
+              "ground",
+              "host",
+              "opposition",
+              "year",
+              "season"
+            ],
+            "in": "query",
+            "name": "view",
+            "type": "string",
+            "x-example": "innings"
+          },
+          {
+            "description": "Statsguru sort column",
+            "in": "query",
+            "name": "orderby",
+            "type": "string",
+            "x-example": "runs"
+          },
+          {
+            "description": "Sort descending when true",
+            "in": "query",
+            "name": "orderby_desc",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Maximum rows returned, from 1 to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 50
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.statsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Query Cricinfo Statsguru",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/story": {
+      "get": {
+        "description": "Returns a public Cricinfo news article, match report, preview, or live blog. The response includes stable story metadata, typed content blocks, live-blog entries when present, and related links.",
+        "operationId": "cricinfo-story",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo story, report, preview, or live-blog URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/story/lutho-sipamla-ruled-out-of-namibia-tri-series-with-hamstring-injury-1552225"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.storyResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Cricinfo story",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/team": {
+      "get": {
+        "description": "Returns public team identity, profile text, recent fixtures and results, and the rolling batting and bowling leaders shown on a Cricinfo team page.",
+        "operationId": "cricinfo-team",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo team profile URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/team/india-6"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.teamProfileResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Cricinfo team profile",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/team/schedule": {
+      "get": {
+        "description": "Returns a cricket team's recent fixtures and results from its Cricinfo team page, given as the required `url`, which must be a canonical `https://www.cricinfo.com/team/...` address. The response has the team's id, name and slug, and matches with series, format, state, status text, team scores and scorecard URL.",
+        "operationId": "cricinfo-team-schedule",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo team URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/team/india-6"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.teamScheduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Cricinfo team match schedule",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/teams": {
+      "get": {
+        "description": "Returns Cricinfo's team directory with no parameters, organised into titled groups such as popular international teams. Each team has its id, name, slug, abbreviation, country, logo URL and primary colour where Cricinfo gives them, and whether it is a national side.",
+        "operationId": "cricinfo-teams",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.teamsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Cricinfo teams",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/venue": {
+      "get": {
+        "description": "Returns structured metadata, associated home teams, and the editorial profile for a public Cricinfo cricket-ground page. `url` must be a canonical `https://www.cricinfo.com/cricket-grounds/...` or legacy `/ci/content/ground/...html` URL.",
+        "operationId": "cricinfo-venue",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo cricket-ground URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/cricket-grounds/wankhede-stadium-mumbai-58324"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.venueResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Cricinfo cricket-ground profile",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/venue/matches": {
+      "get": {
+        "description": "Returns upcoming fixtures and recent results listed on a public Cricinfo ground page. `url` must be a canonical `https://www.cricinfo.com/cricket-grounds/...` URL.",
+        "operationId": "cricinfo-venue-matches",
+        "parameters": [
+          {
+            "description": "Canonical Cricinfo cricket-ground URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cricinfo.com/cricket-grounds/wankhede-stadium-mumbai-58324"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.venueMatchesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get matches at a Cricinfo venue",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    },
+    "/cricinfo/videos": {
+      "get": {
+        "description": "Returns a bounded snapshot of Cricinfo's public video hub, including curated, trending, and genre-associated video metadata. Media files are not downloaded by the endpoint.",
+        "operationId": "cricinfo-videos",
+        "parameters": [
+          {
+            "description": "Maximum videos returned, from 1 to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/cricinfo.videosResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Cricinfo videos",
+        "tags": [
+          "cricinfo"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "cricinfo"
+    }
+  ]
+}
